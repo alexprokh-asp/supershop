@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Retro Compute Store</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+margin:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+border-radius:6px;
+}
+
+button{
+background:#2AABEE;
+color:white;
+border:none;
+padding:10px;
+margin-top:10px;
+width:100%;
+border-radius:6px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Магазин современной вычислительной техники</h2>
+
+<div class="grid" id="products"></div>
+
+<script>
+
+const API = "https://sheetdb.io/api/v1/fg37slyp5oo00";
+
+fetch(API)
+.then(res => res.json())
+.then(data => {
+
+const container = document.getElementById("products");
+
+data.forEach(item => {
+
+container.innerHTML += `
+<div class="card">
+<img src="${item.photo}">
+<h3>${item.name}</h3>
+<p>${item.description}</p>
+<b>${item.price} ₽</b>
+<button onclick="order('${item.name}')">
+Заказать вычисление
+</button>
+</div>
+`;
+
+});
+
+});
+
+function order(name){
+alert("Заказ отправлен: " + name);
+}
+
+</script>
+
+</body>
+</html>
