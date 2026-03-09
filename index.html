@@ -7,46 +7,46 @@
 <style>
 
 body{
-font-family: Arial;
-background:#f4f4f4;
-margin:20px;
+    font-family: Arial;
+    background: linear-gradient(to bottom, #87CEEB, #f4f4f4); /* небесно-голубой сверху, плавно в светлый снизу */
+    margin: 20px;
 }
 
 .grid{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-gap:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:20px;
 }
 
 .card{
-background:white;
-padding:15px;
-border-radius:10px;
-box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
 }
 
 .card img{
-width:100%;
-border-radius:6px;
+    width:100%;
+    border-radius:6px;
 }
 
 button{
-background:#2AABEE;
-color:white;
-border:none;
-padding:10px;
-margin-top:10px;
-width:100%;
-border-radius:6px;
-cursor:pointer;
+    background:#2AABEE;
+    color:white;
+    border:none;
+    padding:10px;
+    margin-top:10px;
+    width:100%;
+    border-radius:6px;
+    cursor:pointer;
 }
 
 .cart{
-background:white;
-padding:15px;
-border-radius:10px;
-margin-top:30px;
-box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-top:30px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
 }
 
 </style>
@@ -71,56 +71,37 @@ box-shadow:0 2px 6px rgba(0,0,0,0.1);
 let cart = [];
 
 function addToCart(name, price){
-
-price = parseInt(price);
-
-cart.push({name, price});
-
-updateCart();
-
+    price = parseInt(price);
+    cart.push({name, price});
+    updateCart();
 }
 
 function updateCart(){
-
-const list = document.getElementById("cart-items");
-const total = document.getElementById("total");
-
-list.innerHTML = "";
-
-let sum = 0;
-
-cart.forEach(item => {
-
-let li = document.createElement("li");
-li.textContent = item.name + " — " + item.price + " ₽";
-
-list.appendChild(li);
-
-sum += item.price;
-
-});
-
-total.textContent = "Итого: " + sum + " ₽";
-
+    const list = document.getElementById("cart-items");
+    const total = document.getElementById("total");
+    list.innerHTML = "";
+    let sum = 0;
+    cart.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = item.name + " — " + item.price + " ₽";
+        list.appendChild(li);
+        sum += item.price;
+    });
+    total.textContent = "Итого: " + sum + " ₽";
 }
 
 function checkout(){
-
-if(cart.length === 0){
-alert("Корзина пустая");
-return;
-}
-
-let text = "Новый заказ:%0A%0A";
-
-cart.forEach(item => {
-text += item.name + " — " + item.price + " ₽%0A";
-});
-
-window.open(
-"https://t.me/alex_prokh?text=" + text
-);
-
+    if(cart.length === 0){
+        alert("Корзина пустая");
+        return;
+    }
+    let text = "Новый заказ:%0A%0A";
+    cart.forEach(item => {
+        text += item.name + " — " + item.price + " ₽%0A";
+    });
+    window.open(
+        "https://t.me/alex_prokh?text=" + text
+    );
 }
 
 const API = "https://sheetdb.io/api/v1/fg37slyp5oo00";
@@ -128,29 +109,23 @@ const API = "https://sheetdb.io/api/v1/fg37slyp5oo00";
 fetch(API)
 .then(res => res.json())
 .then(data => {
-
-const container = document.getElementById("products");
-
-data.forEach(item => {
-
-container.innerHTML += `
-<div class="card">
-<img src="${item.photo}">
-<h3>${item.name}</h3>
-<p>${item.description}</p>
-<b>${item.price} ₽</b>
-<button onclick="addToCart('${item.name}', '${item.price}')">
-В корзину
-</button>
-</div>
-`;
-
-});
-
+    const container = document.getElementById("products");
+    data.forEach(item => {
+        container.innerHTML += `
+        <div class="card">
+            <img src="${item.photo}">
+            <h3>${item.name}</h3>
+            <p>${item.description}</p>
+            <b>${item.price} ₽</b>
+            <button onclick="addToCart('${item.name}', '${item.price}')">
+            В корзину
+            </button>
+        </div>
+        `;
+    });
 });
 
 </script>
 
 </body>
 </html>
-
